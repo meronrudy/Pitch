@@ -10,6 +10,12 @@ Pitcher Passport is a standalone native Apple consumer product for parent-manage
 - `models/`: product/domain model notes.
 - `docs/`: privacy and hardware-spike notes.
 
+## Developer Roadmap
+
+- [Developer roadmap](docs/developer-roadmap.md): milestone plan with parent tasks, child checklists, acceptance checks, and owner notes.
+- [Completed so far](docs/completed-so-far.md): evidence-based inventory of implemented work and current verification status.
+- [Release gates](docs/release-gates.md): MVP, hardware validation, beta, and production-readiness checklists.
+
 ## Verification
 
 ```sh
