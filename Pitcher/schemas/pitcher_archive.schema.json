@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pitcherpassport.example/schemas/pitcher_archive.schema.json",
+  "title": "Pitcher Passport Archive",
+  "type": "object",
+  "required": ["manifest", "athlete", "seasons", "sessions", "workload", "mechanics", "warnings", "provenance"],
+  "properties": {
+    "manifest": {
+      "type": "object",
+      "required": ["archiveVersion", "schemaVersion", "athleteID", "generatedAt", "counts", "sections"],
+      "properties": {
+        "archiveVersion": { "const": "pitcher-passport-1" },
+        "schemaVersion": { "type": "integer", "minimum": 1 },
+        "athleteID": { "type": "string", "format": "uuid" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "counts": {
+          "type": "object",
+          "required": ["sessions", "recordedPitches", "videoSessions", "seasons", "warnings"],
+          "properties": {
+            "sessions": { "type": "integer", "minimum": 0 },
+            "recordedPitches": { "type": "integer", "minimum": 0 },
+            "videoSessions": { "type": "integer", "minimum": 0 },
+            "seasons": { "type": "integer", "minimum": 0 },
+            "warnings": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "athlete": { "$ref": "#/$defs/athleteRecord" },
+    "seasons": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/athleteScopedRecord" }
+    },
+    "sessions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/athleteScopedRecord" }
+    },
+    "workload": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/athleteScopedRecord" }
+    },
+    "mechanics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/athleteScopedRecord" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/athleteScopedRecord" }
+    },
+    "videos": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/athleteScopedRecord" }
+    },
+    "provenance": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/athleteScopedRecord" }
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "required": ["id", "athleteID", "createdAt", "updatedAt", "source", "schemaVersion"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "athleteID": { "type": "string", "format": "uuid" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "source": { "type": "string" },
+        "schemaVersion": { "type": "integer", "minimum": 1 },
+        "device": { "type": "object" },
+        "provenance": { "type": "object" }
+      }
+    },
+    "athleteRecord": {
+      "type": "object",
+      "required": ["metadata", "givenName", "familyName", "dateOfBirth", "handedness", "guardianAccountID"],
+      "properties": {
+        "metadata": { "$ref": "#/$defs/metadata" },
+        "givenName": { "type": "string" },
+        "familyName": { "type": "string" },
+        "dateOfBirth": { "type": "string", "format": "date-time" },
+        "handedness": { "enum": ["right", "left", "switchThrower"] },
+        "guardianAccountID": { "type": "string", "format": "uuid" },
+        "consentCapturedAt": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "athleteScopedRecord": {
+      "type": "object",
+      "required": ["metadata"],
+      "properties": {
+        "metadata": { "$ref": "#/$defs/metadata" }
+      }
+    }
+  }
+}

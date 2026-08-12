@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key>
+  <string>Pitcher Passport</string>
+  <key>NSCameraUsageDescription</key>
+  <string>Pitcher Passport records pitching video for parent-managed mechanical review.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Pitcher Passport records video audio when capturing pitching sessions.</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>Pitcher Passport can attach saved pitching videos to an athlete history.</string>
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+  </array>
+</dict>
+</plist>
